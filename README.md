@@ -1,14 +1,15 @@
-# better-bhvr
+# rt-chat
 
-Full-stack TypeScript template built with **Bun**, **Hono**, **Vite+**, **React 19**, **TanStack** (Router, Query, Form, Table), **Drizzle ORM** (PostgreSQL), **Better Auth**, and **shadcn/ui** (`next-themes` + `sonner`).
+Real-time chat application with servers, channels, direct messages, and friends built with **Bun**, **Hono** (with Server-Sent Events), **Vite+**, **React 19**, **TanStack** (Router, Query, Form), **Drizzle ORM** (PostgreSQL), **Better Auth**, and **shadcn/ui** (`Tailwind CSS v4`).
 
 ## Features
 
-- **Modular Hono Backend (`server/`)**: Domain modules (`server/modules/tasks`, `server/modules/users`), centralized `AppError` handling (`server/common/errors.ts`), Zod request/param validation, rate limiting, and RBAC (`requireAuth`, `requireRole`, `optionalAuth`).
+- **Real-time Events (`/api/chat/events`)**: Server-Sent Events (SSE) powered by Hono `streamSSE` and an in-memory `chatBroker` for live message, channel, and server updates.
+- **Servers & Channels (`server/modules/chat/`)**: Create, edit, and delete servers and channels, join via invite codes, regenerate invite codes, manage member roles, kick members, transfer ownership, and edit/delete messages.
+- **Friends & Direct Messages (`server/modules/friends/`)**: Send, accept, decline, and remove friend requests, block/unblock users, and exchange direct messages with edit/delete support.
+- **Authentication & Account (`server/auth.ts`, `src/routes/_auth/`, `src/routes/_authenticated/account.tsx`)**: Better Auth with PostgreSQL Drizzle adapter, email & password sign-in/sign-up, email verification, password reset, and user profile management.
 - **End-to-End Typed RPC**: `export type AppType = typeof api` consumed by `hc<AppType>` in `src/lib/api.ts`.
-- **Authentication (`server/auth.ts` & `src/routes/_auth/`)**: Better Auth with PostgreSQL Drizzle adapter, email & password sign-in/sign-up, email verification, and password reset.
-- **Protected Dashboard (`src/routes/_authenticated/dashboard.tsx`)**: Authenticated task CRUD with TanStack Query, TanStack Form + Zod, and TanStack Table.
-- **UI & Theming**: Tailwind CSS v4, shadcn/ui (`base-nova`), `next-themes` light/dark toggle, and `sonner` toasts.
+- **UI & Theming**: Tailwind CSS v4, shadcn/ui, `next-themes` light/dark toggle, and `sonner` toasts.
 
 ## Getting Started
 
@@ -47,3 +48,7 @@ Full-stack TypeScript template built with **Bun**, **Hono**, **Vite+**, **React 
 - `vp lint` — Run Oxlint + TypeScript typecheck
 - `vp test run` — Run Vitest test suite
 - `bun run db:generate` / `bun run db:migrate` / `bun run db:push` / `bun run db:studio` — Drizzle Kit commands
+
+## License
+
+[MIT](LICENSE)

@@ -3,7 +3,7 @@ import { createMiddleware } from "hono/factory";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 vi.hoisted(() => {
-  process.env.DATABASE_URL ??= "postgres://postgres:postgres@localhost:5432/better_bhvr";
+  process.env.DATABASE_URL ??= "postgres://postgres:postgres@localhost:5432/rt_chat";
   process.env.BETTER_AUTH_SECRET ??= "test-secret-with-at-least-32-characters";
 });
 

@@ -4,6 +4,8 @@ import { errorHandler } from "./common/errors";
 import { rateLimit } from "./middleware/rate-limit";
 import { taskRoutes } from "./modules/tasks/tasks.routes";
 import { adminUserRoutes, userRoutes } from "./modules/users/users.routes";
+import { chatRoutes } from "./modules/chat/chat.routes";
+import { friendRoutes } from "./modules/friends/friends.routes";
 
 const api = new Hono()
   .basePath("/api")
@@ -16,7 +18,9 @@ const api = new Hono()
   })
   .route("/me", userRoutes)
   .route("/tasks", taskRoutes)
-  .route("/users", adminUserRoutes);
+  .route("/users", adminUserRoutes)
+  .route("/chat", chatRoutes)
+  .route("/friends", friendRoutes);
 
 const app = new Hono()
   .onError(errorHandler)

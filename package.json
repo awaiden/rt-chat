@@ -1,11 +1,11 @@
 {
-  "name": "better-bhvr",
+  "name": "rt-chat",
   "private": true,
-  "description": "Full-stack TypeScript template with Bun, Hono, Vite+, React 19, TanStack, Drizzle ORM, Better Auth, and shadcn/ui",
+  "description": "Real-time chat application with servers, channels, direct messages, and friends built with Bun, Hono, Vite+, React 19, TanStack, Drizzle ORM, Better Auth, and shadcn/ui",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/awaiden/better-bhvr.git"
+    "url": "https://github.com/awaiden/rt-chat.git"
   },
   "type": "module",
   "scripts": {

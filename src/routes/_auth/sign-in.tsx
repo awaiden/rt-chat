@@ -41,7 +41,7 @@ function SignInPage() {
         return;
       }
 
-      void navigate({ to: "/" });
+      void navigate({ to: "/chat" });
     } catch {
       setError("An unexpected error occurred. Please try again.");
     } finally {

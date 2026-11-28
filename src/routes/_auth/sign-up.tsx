@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { signUp } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/_auth/sign-up")({
 });
 
 function SignUpPage() {
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,15 +33,20 @@ function SignUpPage() {
     setLoading(true);
 
     try {
-      const { error: signUpError } = await signUp.email({
+      const { data, error: signUpError } = await signUp.email({
         name,
         email,
         password,
-        callbackURL: "/",
+        callbackURL: "/chat",
       });
 
       if (signUpError) {
         setError(signUpError.message ?? "Failed to create account.");
+        return;
+      }
+
+      if (data?.token) {
+        void navigate({ to: "/chat" });
         return;
       }
 
@@ -59,10 +65,13 @@ function SignUpPage() {
           <CardTitle>Check your email</CardTitle>
           <CardDescription>
             We sent a verification link to <strong>{email}</strong>. In local development, check
-            your server console output for the link.
+            your server console output for <code>[Auth] Verification link</code>.
           </CardDescription>
         </CardHeader>
-        <CardFooter>
+        <CardFooter className="flex flex-col gap-2">
+          <Link to="/chat" className="w-full">
+            <Button className="w-full">Open Chat</Button>
+          </Link>
           <Link to="/sign-in" className="w-full">
             <Button variant="outline" className="w-full">
               Back to sign in

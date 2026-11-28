@@ -12,11 +12,46 @@ const configuredOrigins = [
     .filter(Boolean) ?? []),
 ].filter((origin): origin is string => Boolean(origin));
 
+function isPrivateOrTailscaleOrigin(origin: string): boolean {
+  try {
+    const { hostname } = new URL(origin);
+    if (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "::1" ||
+      hostname === "[::1]" ||
+      hostname.endsWith(".ts.net")
+    ) {
+      return true;
+    }
+
+    const parts = hostname.split(".").map(Number);
+    if (parts.length === 4 && parts.every((n) => Number.isInteger(n) && n >= 0 && n <= 255)) {
+      const [a, b] = parts;
+      if (a === 10 || (a === 100 && b >= 64 && b <= 127) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)) {
+        return true;
+      }
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
   }),
-  trustedOrigins: [...devTrustedOrigins, ...configuredOrigins],
+  trustedOrigins: (request) => {
+    const origins = [...devTrustedOrigins, ...configuredOrigins];
+    if (process.env.NODE_ENV !== "production" && request) {
+      const origin = request.headers.get("origin");
+      if (origin && isPrivateOrTailscaleOrigin(origin)) {
+        origins.push(origin);
+      }
+    }
+    return origins;
+  },
   user: {
     additionalFields: {
       role: {
@@ -44,7 +79,7 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
-    requireEmailVerification: true,
+    requireEmailVerification: process.env.NODE_ENV === "production",
     async sendResetPassword({ user, url }) {
       if (process.env.NODE_ENV !== "production") {
         console.log(`[Auth] Reset password link for ${user.email}: ${url}`);

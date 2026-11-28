@@ -1,4 +1,4 @@
-import { defineConfig, lazyPlugins } from "vite-plus";
+import { defineConfig, lazyPlugins, loadEnv } from "vite-plus";
 import { devtools } from "@tanstack/devtools-vite";
 
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
@@ -8,6 +8,13 @@ import tailwindcss from "@tailwindcss/vite";
 import devServer from "@hono/vite-dev-server";
 import bunAdapter from "@hono/vite-dev-server/bun";
 import build from "@hono/vite-build/bun";
+
+const env = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
+for (const [key, value] of Object.entries(env)) {
+  if (process.env[key] === undefined) {
+    process.env[key] = value;
+  }
+}
 
 const config = defineConfig({
   staged: {
